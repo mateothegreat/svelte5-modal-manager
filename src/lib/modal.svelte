@@ -104,7 +104,7 @@
     id={instance.config.id}
     style="
         position: fixed;
-        z-index: 9999;
+        z-index: {1000 + instance.index * 10};
         bottom: 0;
         left: 0;
         right: 0;
@@ -139,7 +139,7 @@
     {...instance.config.dialog?.attributes}
     style="
         position: fixed;
-        z-index: 9999;
+        z-index: {1000 + instance.index * 10};
         bottom: 0;
         left: 0;
         right: 0;
