@@ -1,0 +1,8 @@
+package-lock.json
+node_modules
+build
+dist
+.*
+pnpm-lock.yaml
+yarn.lock
+bun.lock

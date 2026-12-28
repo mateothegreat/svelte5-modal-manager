@@ -28,15 +28,20 @@ npm install @mateothegreat/svelte5-modal-manager
 
 Peer dependency: `svelte@^5`.
 
-| Import path | Exports |
-| --- | --- |
-| `@mateothegreat/svelte5-modal-manager` | `manager`, `EscapeKeyBinding`, `Key`, and the types `ModalConfig`, `ModalInstance`, `ModalManager`, `ModalProps`, `KeyBinding`, `KeyBindingFn` |
-| `@mateothegreat/svelte5-modal-manager/keybindings` | `Key`, `Modifier`, `EscapeKeyBinding`, and the types `KeyBinding`, `KeyBindingFn` |
+| Import path                                        | Exports                                                                                                                                        |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@mateothegreat/svelte5-modal-manager`             | `manager`, `EscapeKeyBinding`, `Key`, and the types `ModalConfig`, `ModalInstance`, `ModalManager`, `ModalProps`, `KeyBinding`, `KeyBindingFn` |
+| `@mateothegreat/svelte5-modal-manager/keybindings` | `Key`, `Modifier`, `EscapeKeyBinding`, and the types `KeyBinding`, `KeyBindingFn`                                                              |
 
 `Modifier` is **not** exported from the package root. Import it from `/keybindings`:
 
 ```ts
-import { manager, EscapeKeyBinding, Key, type ModalProps } from "@mateothegreat/svelte5-modal-manager";
+import {
+  manager,
+  EscapeKeyBinding,
+  Key,
+  type ModalProps
+} from "@mateothegreat/svelte5-modal-manager";
 import { Modifier } from "@mateothegreat/svelte5-modal-manager/keybindings";
 ```
 
@@ -46,15 +51,15 @@ import { Modifier } from "@mateothegreat/svelte5-modal-manager/keybindings";
 
 This is the object you pass to `manager.open`.
 
-| Field | Type | Default | Description |
-| --- | --- | --- | --- |
-| `component` | `Component` (Svelte 5) | **required** | The component rendered inside the dialog. |
-| `id` | `string` | random id | Identifies the modal. It is also used as a DOM id, so it must be unique in the document. `open` throws if any element with that id already exists. |
-| `props` | `P` | `undefined` | Payload for your component. It is exposed as a deep-reactive `instance.props` and spread into your component's props. |
-| `backdrop` | `boolean \| { class?: string; attributes?: Record<string, any> }` | `true` | `true` or `undefined` renders a dimmed, blurred, full-screen backdrop with class `modal-backdrop`. An object does the same, but with extra classes and attributes. `false` renders no backdrop; the dialog wrapper itself becomes the fixed, full-screen, centering container. |
-| `dialog` | `{ class?: string; attributes?: Record<string, any> }` | see below | Classes and attributes for the dialog element. The class `modal-content` is always added. If `attributes` is omitted, it defaults to `{ role: "dialog", "aria-modal": "true" }`; if you pass `attributes`, include those yourself. |
-| `blurrable` | `boolean` | `false` | If `true`, a mousedown directly on the backdrop closes the modal, but only when it is the `top` modal. This requires a backdrop. |
-| `keybindings` | `KeyBinding<P>[]` | `[]` | Keyboard shortcuts. Nothing closes on Escape unless you add a binding such as `EscapeKeyBinding`. |
+| Field         | Type                                                              | Default      | Description                                                                                                                                                                                                                                                                    |
+| ------------- | ----------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `component`   | `Component` (Svelte 5)                                            | **required** | The component rendered inside the dialog.                                                                                                                                                                                                                                      |
+| `id`          | `string`                                                          | random id    | Identifies the modal. It is also used as a DOM id, so it must be unique in the document. `open` throws if any element with that id already exists.                                                                                                                             |
+| `props`       | `P`                                                               | `undefined`  | Payload for your component. It is exposed as a deep-reactive `instance.props` and spread into your component's props.                                                                                                                                                          |
+| `backdrop`    | `boolean \| { class?: string; attributes?: Record<string, any> }` | `true`       | `true` or `undefined` renders a dimmed, blurred, full-screen backdrop with class `modal-backdrop`. An object does the same, but with extra classes and attributes. `false` renders no backdrop; the dialog wrapper itself becomes the fixed, full-screen, centering container. |
+| `dialog`      | `{ class?: string; attributes?: Record<string, any> }`            | see below    | Classes and attributes for the dialog element. The class `modal-content` is always added. If `attributes` is omitted, it defaults to `{ role: "dialog", "aria-modal": "true" }`; if you pass `attributes`, include those yourself.                                             |
+| `blurrable`   | `boolean`                                                         | `false`      | If `true`, a mousedown directly on the backdrop closes the modal, but only when it is the `top` modal. This requires a backdrop.                                                                                                                                               |
+| `keybindings` | `KeyBinding<P>[]`                                                 | `[]`         | Keyboard shortcuts. Nothing closes on Escape unless you add a binding such as `EscapeKeyBinding`.                                                                                                                                                                              |
 
 The default dialog class uses Tailwind-style utility classes:
 
@@ -68,12 +73,12 @@ The backdrop is styled with **inline styles**: `position: fixed; inset: 0; z-ind
 
 ### 3.2 `manager` (singleton `ModalManager`)
 
-| Member | Signature | Description |
-| --- | --- | --- |
-| `instances` | `ReactiveMap<string, ModalInstance<any>>` | All open modals, keyed by id. It is reactive in templates and `$derived`/`$effect`, through `.size`, `.get`, `.values()`, `.entries()`, and so on. |
-| `open` | `open<P>(config: ModalConfig<P> \| Component): ModalInstance<P>` | Mounts a modal and returns its instance. You can pass a bare component for the no-config case. It must run in the browser. |
-| `close` | `close(id: string): void` | Unmounts the modal with that id and reorders the stack. |
-| `focus` | `focus(id: string): void` | Moves the modal with that id to the top of the stack. It throws if the id is not found. |
+| Member      | Signature                                                        | Description                                                                                                                                        |
+| ----------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `instances` | `ReactiveMap<string, ModalInstance<any>>`                        | All open modals, keyed by id. It is reactive in templates and `$derived`/`$effect`, through `.size`, `.get`, `.values()`, `.entries()`, and so on. |
+| `open`      | `open<P>(config: ModalConfig<P> \| Component): ModalInstance<P>` | Mounts a modal and returns its instance. You can pass a bare component for the no-config case. It must run in the browser.                         |
+| `close`     | `close(id: string): void`                                        | Unmounts the modal with that id and reorders the stack.                                                                                            |
+| `focus`     | `focus(id: string): void`                                        | Moves the modal with that id to the top of the stack. It throws if the id is not found.                                                            |
 
 `open` also accepts a second argument, `props`. **Do not use it**: it is applied to the internal wrapper, not to your component. Always pass data through `config.props`.
 
@@ -81,15 +86,15 @@ The backdrop is styled with **inline styles**: `position: fixed; inset: 0; z-ind
 
 This is returned by `manager.open` and injected into your component as the `instance` prop.
 
-| Member | Type | Description |
-| --- | --- | --- |
-| `config` | `ModalConfig<P>` | The config used to open the modal, with an `id` always filled in. |
-| `props` | `P \| undefined` | A reactive (`$state`) proxy of `config.props`. Mutations re-render the modal. |
-| `index` | `number` (reactive) | Position in the stack. 0 is the oldest. |
-| `top` | `boolean` (reactive) | `true` if this is the topmost modal. |
-| `manager` | `ModalManager` | A back-reference to the manager. |
-| `close()` | `() => void` | Closes this modal. |
-| `focus()` | `() => void` | Brings this modal to the top. |
+| Member    | Type                 | Description                                                                   |
+| --------- | -------------------- | ----------------------------------------------------------------------------- |
+| `config`  | `ModalConfig<P>`     | The config used to open the modal, with an `id` always filled in.             |
+| `props`   | `P \| undefined`     | A reactive (`$state`) proxy of `config.props`. Mutations re-render the modal. |
+| `index`   | `number` (reactive)  | Position in the stack. 0 is the oldest.                                       |
+| `top`     | `boolean` (reactive) | `true` if this is the topmost modal.                                          |
+| `manager` | `ModalManager`       | A back-reference to the manager.                                              |
+| `close()` | `() => void`         | Closes this modal.                                                            |
+| `focus()` | `() => void`         | Brings this modal to the top.                                                 |
 
 ### 3.4 `ModalProps<P>`
 
@@ -108,11 +113,28 @@ Your component receives `{ ...config.props, instance }`. That means you can dest
 ### 3.5 Keybindings
 
 ```ts
-enum Key { Escape = "Escape", Enter = "Enter", Tab = "Tab", Shift = "Shift", Ctrl = "Ctrl", Alt = "Alt", Meta = "Meta" }
-enum Modifier { Ctrl = "Ctrl", Alt = "Alt", Shift = "Shift", Meta = "Meta" }
+enum Key {
+  Escape = "Escape",
+  Enter = "Enter",
+  Tab = "Tab",
+  Shift = "Shift",
+  Ctrl = "Ctrl",
+  Alt = "Alt",
+  Meta = "Meta"
+}
+enum Modifier {
+  Ctrl = "Ctrl",
+  Alt = "Alt",
+  Shift = "Shift",
+  Meta = "Meta"
+}
 
 type KeyBindingFn<P> = (instance: ModalInstance<P>) => void | Promise<void>;
-type KeyBinding<P> = { key: Key; modifiers?: Modifier | Modifier[]; fn: KeyBindingFn<P> };
+type KeyBinding<P> = {
+  key: Key;
+  modifiers?: Modifier | Modifier[];
+  fn: KeyBindingFn<P>;
+};
 
 const EscapeKeyBinding: KeyBinding<any>; // { key: Key.Escape, fn: (instance) => instance.close() }
 ```
@@ -187,13 +209,19 @@ manager.open<UserCardProps>({
 ### Example 3: Styling, click-outside, and Escape
 
 ```ts
-import { manager, EscapeKeyBinding } from "@mateothegreat/svelte5-modal-manager";
+import {
+  manager,
+  EscapeKeyBinding
+} from "@mateothegreat/svelte5-modal-manager";
 
 manager.open({
   component: Settings,
-  blurrable: true,                     // click on the backdrop closes it
-  keybindings: [EscapeKeyBinding],     // Escape closes it
-  backdrop: { class: "bg-black/80! backdrop-blur-md!", attributes: { "data-testid": "settings-backdrop" } },
+  blurrable: true, // click on the backdrop closes it
+  keybindings: [EscapeKeyBinding], // Escape closes it
+  backdrop: {
+    class: "bg-black/80! backdrop-blur-md!",
+    attributes: { "data-testid": "settings-backdrop" }
+  },
   dialog: {
     class: "w-[40rem] rounded-2xl bg-white p-8 shadow-2xl dark:bg-zinc-900",
     attributes: { "aria-labelledby": "settings-title" }
@@ -204,20 +232,30 @@ manager.open({
 To get a toast-style modal with no dim layer, set `backdrop: false`. The dialog wrapper becomes the full-screen centering layer:
 
 ```ts
-manager.open({ component: Toast, backdrop: false, props: { message: "Saved" } });
+manager.open({
+  component: Toast,
+  backdrop: false,
+  props: { message: "Saved" }
+});
 ```
 
 ### Example 4: Custom keybindings with modifiers and a `top` guard
 
 ```ts
-import { manager, Key, type KeyBinding } from "@mateothegreat/svelte5-modal-manager";
+import {
+  manager,
+  Key,
+  type KeyBinding
+} from "@mateothegreat/svelte5-modal-manager";
 import { Modifier } from "@mateothegreat/svelte5-modal-manager/keybindings";
 
 type EditorProps = { text: string; onSave: (text: string) => Promise<void> };
 
 const closeTopOnEscape: KeyBinding<EditorProps> = {
   key: Key.Escape,
-  fn: (instance) => { if (instance.top) instance.close(); }
+  fn: (instance) => {
+    if (instance.top) instance.close();
+  }
 };
 
 const saveOnCtrlEnter: KeyBinding<EditorProps> = {
@@ -233,12 +271,19 @@ const saveOnCtrlEnter: KeyBinding<EditorProps> = {
 const saveOnCmdS: KeyBinding<EditorProps> = {
   key: "s" as Key,
   modifiers: Modifier.Meta,
-  fn: (instance) => { if (instance.top) void instance.props?.onSave(instance.props.text); }
+  fn: (instance) => {
+    if (instance.top) void instance.props?.onSave(instance.props.text);
+  }
 };
 
 manager.open<EditorProps>({
   component: Editor,
-  props: { text: "", onSave: async (t) => { await api.save(t); } },
+  props: {
+    text: "",
+    onSave: async (t) => {
+      await api.save(t);
+    }
+  },
   keybindings: [closeTopOnEscape, saveOnCtrlEnter, saveOnCmdS]
 });
 ```
@@ -257,9 +302,18 @@ Note that `saveOnCmdS` doesn't call `preventDefault`, so the browser may still r
     confirmLabel?: string;
     resolve: (ok: boolean) => void;
   };
-  let { instance, title, message, confirmLabel = "Confirm", resolve }: ModalProps<ConfirmProps> = $props();
+  let {
+    instance,
+    title,
+    message,
+    confirmLabel = "Confirm",
+    resolve
+  }: ModalProps<ConfirmProps> = $props();
 
-  const answer = (ok: boolean) => { resolve(ok); instance.close(); };
+  const answer = (ok: boolean) => {
+    resolve(ok);
+    instance.close();
+  };
 </script>
 
 <h2>{title}</h2>
@@ -275,24 +329,53 @@ Note that `saveOnCmdS` doesn't call `preventDefault`, so the browser may still r
 import { manager, Key } from "@mateothegreat/svelte5-modal-manager";
 import Confirm, { type ConfirmProps } from "./Confirm.svelte";
 
-export function confirm(opts: Omit<ConfirmProps, "resolve">): Promise<boolean> {
+export function confirm(
+  opts: Omit<ConfirmProps, "resolve">
+): Promise<boolean> {
   return new Promise((resolve) => {
     let settled = false;
-    const done = (ok: boolean) => { if (!settled) { settled = true; resolve(ok); } };
+    const done = (ok: boolean) => {
+      if (!settled) {
+        settled = true;
+        resolve(ok);
+      }
+    };
 
     manager.open<ConfirmProps>({
       component: Confirm,
       props: { ...opts, resolve: done },
       keybindings: [
-        { key: Key.Escape, fn: (i) => { if (i.top) { done(false); i.close(); } } },
-        { key: Key.Enter,  fn: (i) => { if (i.top) { done(true);  i.close(); } } }
+        {
+          key: Key.Escape,
+          fn: (i) => {
+            if (i.top) {
+              done(false);
+              i.close();
+            }
+          }
+        },
+        {
+          key: Key.Enter,
+          fn: (i) => {
+            if (i.top) {
+              done(true);
+              i.close();
+            }
+          }
+        }
       ]
     });
   });
 }
 
 // usage
-if (await confirm({ title: "Delete project?", message: "This cannot be undone.", confirmLabel: "Delete" })) {
+if (
+  await confirm({
+    title: "Delete project?",
+    message: "This cannot be undone.",
+    confirmLabel: "Delete"
+  })
+) {
   await api.deleteProject(id);
 }
 ```
@@ -307,7 +390,9 @@ You can pass an object that is already `$state` so the caller can keep updating 
 <!-- Progress.svelte -->
 <script lang="ts">
   import type { ModalProps } from "@mateothegreat/svelte5-modal-manager";
-  export type ProgressProps = { job: { label: string; percent: number; done: boolean } };
+  export type ProgressProps = {
+    job: { label: string; percent: number; done: boolean };
+  };
   let { instance }: ModalProps<ProgressProps> = $props();
   const job = $derived(instance.props!.job);
 </script>
@@ -325,7 +410,11 @@ import { manager } from "@mateothegreat/svelte5-modal-manager";
 import Progress, { type ProgressProps } from "./Progress.svelte";
 
 export async function uploadWithProgress(file: File) {
-  const job = $state({ label: `Uploading ${file.name}`, percent: 0, done: false });
+  const job = $state({
+    label: `Uploading ${file.name}`,
+    percent: 0,
+    done: false
+  });
   manager.open<ProgressProps>({ component: Progress, props: { job } });
 
   await upload(file, (p: number) => (job.percent = p)); // the modal re-renders live
@@ -340,18 +429,30 @@ On Escape, the editor opens a nested "Discard changes?" modal instead of closing
 ```svelte
 <!-- DiscardConfirm.svelte -->
 <script lang="ts">
-  import type { ModalInstance, ModalProps } from "@mateothegreat/svelte5-modal-manager";
+  import type {
+    ModalInstance,
+    ModalProps
+  } from "@mateothegreat/svelte5-modal-manager";
   export type DiscardProps = { parent: ModalInstance<any> };
   let { instance, parent }: ModalProps<DiscardProps> = $props();
 </script>
 
 <p>Discard unsaved changes?</p>
 <button onclick={() => instance.close()}>Keep editing</button>
-<button onclick={() => { instance.close(); parent.close(); }}>Discard</button>
+<button
+  onclick={() => {
+    instance.close();
+    parent.close();
+  }}>Discard</button>
 ```
 
 ```ts
-import { manager, Key, EscapeKeyBinding, type KeyBinding } from "@mateothegreat/svelte5-modal-manager";
+import {
+  manager,
+  Key,
+  EscapeKeyBinding,
+  type KeyBinding
+} from "@mateothegreat/svelte5-modal-manager";
 import DiscardConfirm, { type DiscardProps } from "./DiscardConfirm.svelte";
 
 type DraftProps = { draft: { body: string; dirty: boolean } };
@@ -359,12 +460,12 @@ type DraftProps = { draft: { body: string; dirty: boolean } };
 const guardedEscape: KeyBinding<DraftProps> = {
   key: Key.Escape,
   fn: (instance) => {
-    if (!instance.top) return;                         // the nested modal handles its own Escape
+    if (!instance.top) return; // the nested modal handles its own Escape
     if (!instance.props?.draft.dirty) return instance.close();
     manager.open<DiscardProps>({
       component: DiscardConfirm,
       props: { parent: instance },
-      keybindings: [EscapeKeyBinding]                  // Escape on the nested modal = keep editing
+      keybindings: [EscapeKeyBinding] // Escape on the nested modal = keep editing
     });
   }
 };
@@ -386,8 +487,8 @@ import { manager } from "@mateothegreat/svelte5-modal-manager";
 const a = manager.open({ id: "inspector", component: Inspector });
 const b = manager.open({ id: "palette", component: Palette }); // b.top === true, a.top === false
 
-a.focus();                       // or manager.focus("inspector"); now a.top === true
-manager.close("palette");        // close by id
+a.focus(); // or manager.focus("inspector"); now a.top === true
+manager.close("palette"); // close by id
 
 export function closeAll() {
   for (const id of [...manager.instances.keys()]) manager.close(id);
@@ -412,7 +513,9 @@ export function openOnce(id: string, component: any) {
 ```svelte
 <script lang="ts">
   import { manager } from "@mateothegreat/svelte5-modal-manager";
-  const open = $derived([...manager.instances.values()].sort((a, b) => a.index - b.index));
+  const open = $derived(
+    [...manager.instances.values()].sort((a, b) => a.index - b.index)
+  );
 </script>
 
 <p>{manager.instances.size} modal(s) open</p>
@@ -456,7 +559,8 @@ You can also lock page scroll while any modal is open:
     onInvited: (email: string) => void;
     submit: (teamId: string, email: string) => Promise<void>;
   };
-  let { instance, teamId, onInvited, submit }: ModalProps<InviteProps> = $props();
+  let { instance, teamId, onInvited, submit }: ModalProps<InviteProps> =
+    $props();
 
   let email = $state("");
   let error = $state<string | null>(null);
@@ -482,15 +586,24 @@ You can also lock page scroll while any modal is open:
 
 <form {onsubmit}>
   <h2 id="invite-title">Invite a teammate</h2>
-  <input type="email" bind:value={email} placeholder="name@company.com" autofocus />
+  <input
+    type="email"
+    bind:value={email}
+    placeholder="name@company.com"
+    autofocus />
   {#if error}<p role="alert">{error}</p>{/if}
-  <button type="button" onclick={() => instance.close()} disabled={busy}>Cancel</button>
-  <button type="submit" disabled={!valid || busy}>{busy ? "Sending…" : "Send invite"}</button>
+  <button type="button" onclick={() => instance.close()} disabled={busy}
+    >Cancel</button>
+  <button type="submit" disabled={!valid || busy}
+    >{busy ? "Sending…" : "Send invite"}</button>
 </form>
 ```
 
 ```ts
-import { manager, EscapeKeyBinding } from "@mateothegreat/svelte5-modal-manager";
+import {
+  manager,
+  EscapeKeyBinding
+} from "@mateothegreat/svelte5-modal-manager";
 import InviteForm, { type InviteProps } from "./InviteForm.svelte";
 
 manager.open<InviteProps>({

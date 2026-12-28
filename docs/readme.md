@@ -34,15 +34,15 @@ The `ModalConfig` object is used to configure a modal when calling the `manager.
 
 It's a simple object that has the following properties available as options:
 
-| name          | default      | description                                                         |
-| ------------- | ------------ | ------------------------------------------------------------------- |
-| `id`          | optional     | A unique identifier for the modal (auto-generated if not provided). |
-| `component`   | **required** | The Svelte component to render inside the modal.                    |
+| name          | default      | description                                                                                               |
+| ------------- | ------------ | --------------------------------------------------------------------------------------------------------- |
+| `id`          | optional     | A unique identifier for the modal (auto-generated if not provided).                                       |
+| `component`   | **required** | The Svelte component to render inside the modal.                                                          |
 | `props`       | optional     | Additional props to pass to the modal component (delivered both as direct props and on `instance.props`). |
-| `backdrop`    | optional     | Whether to display a backdrop behind the modal, or backdrop configuration object. |
-| `dialog`      | optional     | Configuration object for the dialog element (class, attributes).    |
-| `blurrable`   | optional     | Whether to close the modal when clicking outside of it.             |
-| `keybindings` | optional     | Array of KeyBinding objects for keyboard interactions.              |
+| `backdrop`    | optional     | Whether to display a backdrop behind the modal, or backdrop configuration object.                         |
+| `dialog`      | optional     | Configuration object for the dialog element (class, attributes).                                          |
+| `blurrable`   | optional     | Whether to close the modal when clicking outside of it.                                                   |
+| `keybindings` | optional     | Array of KeyBinding objects for keyboard interactions.                                                    |
 
 Usage example:
 
@@ -53,7 +53,7 @@ const modal = manager.open({
   id: "my-modal",
   component: MyModalComponent,
   props: {
-    name: "John Doe",
+    name: "John Doe"
   },
   backdrop: true,
   blurrable: true,
@@ -63,9 +63,9 @@ const modal = manager.open({
       fn: (instance) => {
         console.log("Escape key pressed while this modal was open!");
         console.log("inner instance object reference:", instance);
-      },
-    },
-  ],
+      }
+    }
+  ]
 });
 ```
 
@@ -189,9 +189,9 @@ const modal = manager.open({
       fn: (instance) => {
         console.log("Escape key pressed while this modal was open!");
         console.log("inner instance object reference:", instance);
-      },
-    },
-  ],
+      }
+    }
+  ]
 });
 ```
 
@@ -206,7 +206,7 @@ import { manager } from "@mateothegreat/svelte5-modal-manager";
 
 manager.open({
   component: MyModalComponent,
-  backdrop: true,
+  backdrop: true
 });
 ```
 
@@ -252,6 +252,7 @@ manager.open({
 ```
 
 This is particularly useful for:
+
 - Adding custom CSS classes to the dialog element
 - Setting accessibility attributes like `aria-describedby` and `aria-labelledby`
 - Adding data attributes for testing purposes
@@ -272,7 +273,7 @@ import { manager } from "@mateothegreat/svelte5-modal-manager";
 
 manager.open({
   component: MyModalComponent,
-  blurrable: true,
+  blurrable: true
 });
 ```
 
@@ -301,3 +302,4 @@ manager.open({
     }
   }
 });
+```

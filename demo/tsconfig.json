@@ -16,16 +16,9 @@
     "noEmit": true,
     "moduleResolution": "bundler",
     "paths": {
-      "@mateothegreat/svelte5-modal-manager": [
-        "../src/lib/index"
-      ],
-      "@mateothegreat/svelte5-modal-manager/*": [
-        "../src/lib/*"
-      ]
+      "@mateothegreat/svelte5-modal-manager": ["../src/lib/index"],
+      "@mateothegreat/svelte5-modal-manager/*": ["../src/lib/*"]
     }
   },
-  "include": [
-    "./src/**/*.ts",
-    "./src/**/*.svelte"
-  ]
+  "include": ["./src/**/*.ts", "./src/**/*.svelte"]
 }

@@ -1,0 +1,49 @@
+{
+  "bracketSameLine": true,
+  "endOfLine": "lf",
+  "jsdocCommentLineStrategy": "keep",
+  "jsdocKeepUnParseAbleExampleIndent": true,
+  "jsdocPreferCodeFences": true,
+  "jsdocPrintWidth": 80,
+  "jsdocSeparateReturnsFromParam": true,
+  "jsdocSeparateTagGroups": true,
+  "overrides": [
+    {
+      "files": "*.svelte",
+      "options": {
+        "experimentalOperatorPosition": "end",
+        "htmlWhitespaceSensitivity": "css",
+        "parser": "svelte",
+        "svelteAllowShorthand": true,
+        "svelteIndentScriptAndStyle": true,
+        "svelteSortOrder": "scripts-markup-styles-options"
+      }
+    },
+    {
+      "files": "*.md",
+      "options": {
+        "embeddedLanguageFormatting": "off",
+        "proseWrap": "never"
+      }
+    },
+    {
+      "files": "*.html",
+      "options": {
+        "htmlWhitespaceSensitivity": "ignore",
+        "parser": "html"
+      }
+    }
+  ],
+  "plugins": [
+    "prettier-plugin-jsdoc",
+    "prettier-plugin-svelte",
+    "prettier-plugin-tailwindcss"
+  ],
+  "printWidth": 200,
+  "proseWrap": "always",
+  "singleQuote": false,
+  "tabWidth": 2,
+  "trailingComma": "none",
+  "tsdoc": true,
+  "useTabs": false
+}
