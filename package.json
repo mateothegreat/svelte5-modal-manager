@@ -1,6 +1,6 @@
 {
   "name": "@mateothegreat/svelte5-modal-manager",
-  "version": "0.8.7",
+  "version": "0.8.8",
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {
