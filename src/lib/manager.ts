@@ -14,7 +14,7 @@ export class ModalManager {
    * unparameterized: `ModalConfig.component` is contravariant in its props and
    * no single `P` can stand in for every open modal.
    */
-  instances = new ReactiveMap<string, ModalInstance<any>>();
+  instances = new ReactiveMap<string, ModalInstance<unknown>>();
 
   /**
    * Opens a new modal.
@@ -22,12 +22,13 @@ export class ModalManager {
    * You can pass in a ModalConfig object, or a Svelte component directly.
    *
    * If you pass in a component, it will be converted to a ModalConfig
-   * automatically and will assumed the default values for the other properties.
+   * automatically and will assumed the default values for the other
+   * properties.
    *
    * @param config - The configuration options for the modal.
    * @param props - Additional properties to pass to the modal component.
    */
-  open<P = unknown>(config: ModalConfig<P> | Component<any>, props?: P): ModalInstance<P> {
+  open<P = unknown>(config: ModalConfig<P> | Component<never, unknown, string>, props?: P): ModalInstance<P> {
     if ("id" in config && document.getElementById(config.id)) {
       throw new Error(`modal with id (or an element with the same id) "${config.id}" already exists`);
     }
@@ -37,9 +38,9 @@ export class ModalManager {
     const instance = new ModalInstance<P>(config);
 
     instance.manager = this;
-    this.instances.set(instance.config.id, instance);
+    this.instances.set(instance.config.id, instance as unknown as ModalInstance<unknown>);
     instance.index = this.instances.size;
-    instance.overlay = mount<any, ModalProps<P>>(Modal, {
+    instance.overlay = mount<ModalProps<P>, Record<string, unknown>>(Modal, {
       target: document.body,
       props: {
         instance,
@@ -54,6 +55,7 @@ export class ModalManager {
 
   /**
    * Closes a modal, removing it from the dom and the modals dictionary.
+   *
    * @param id - The unique identifier of the modal to close.
    */
   close(id: string): void {
@@ -69,8 +71,8 @@ export class ModalManager {
   }
 
   /**
-   * Focuses on a modal by setting it to be on top and
-   * reordering the other modals to reflect the new order.
+   * Focuses on a modal by setting it to be on top and reordering the other
+   * modals to reflect the new order.
    */
   focus(id: string) {
     const instance = this.instances.get(id);

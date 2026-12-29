@@ -7,8 +7,12 @@ export class ReactiveMap<K, V> extends Map<K, V> {
   #state = $state(false);
 
   get size() {
-    this.#state;
+    this.#track();
     return super.size;
+  }
+
+  #track() {
+    return this.#state;
   }
 
   #trig() {
@@ -16,7 +20,7 @@ export class ReactiveMap<K, V> extends Map<K, V> {
   }
 
   get(key: K) {
-    this.#state;
+    this.#track();
     return super.get(key);
   }
 
@@ -39,24 +43,24 @@ export class ReactiveMap<K, V> extends Map<K, V> {
   }
 
   keys() {
-    this.#state;
+    this.#track();
     return super.keys();
   }
   values() {
-    this.#state;
+    this.#track();
     return super.values();
   }
   entries() {
-    this.#state;
+    this.#track();
     return super.entries();
   }
   forEach(fn: (value: V, key: K, map: Map<K, V>) => void) {
-    this.#state;
+    this.#track();
     return super.forEach(fn);
   }
 
   [Symbol.iterator]() {
-    this.#state;
+    this.#track();
     return super[Symbol.iterator]();
   }
 }

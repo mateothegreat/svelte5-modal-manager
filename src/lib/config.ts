@@ -35,18 +35,19 @@ export class ModalConfig<P = unknown> {
    * Typed as `Component<any, any, any>` on purpose: Svelte's `Component<Props>`
    * is contravariant in `Props`, so a strictly-typed `Component<ModalProps<P>>`
    * field rejects both
-   *   1. components declared with a concrete payload type (their `Props`
-   *      is a *narrower* `ModalProps<{...}>` and cannot be assigned to
-   *      `Component<ModalProps<unknown>>` when `P` defaults to `unknown`), and
-   *   2. components that declare no `$props()` at all (Svelte infers
-   *      `Component<Record<string, never>>` which is also narrower).
    *
-   * Runtime safety is enforced elsewhere: the manager always mounts with
-   * the full `ModalProps<P>` (instance + your payload), and `ModalProps<P>`
-   * on the consumer side (`let { instance, ...p }: ModalProps<Payload>`)
-   * still type-checks payload access inside the component.
+   * 1. Components declared with a concrete payload type (their `Props` is a
+   *    _narrower_ `ModalProps<{...}>` and cannot be assigned to
+   *    `Component<ModalProps<unknown>>` when `P` defaults to `unknown`), and
+   * 2. Components that declare no `$props()` at all (Svelte infers
+   *    `Component<Record<string, never>>` which is also narrower).
+   *
+   * Runtime safety is enforced elsewhere: the manager always mounts with the
+   * full `ModalProps<P>` (instance + your payload), and `ModalProps<P>` on the
+   * consumer side (`let { instance, ...p }: ModalProps<Payload>`) still
+   * type-checks payload access inside the component.
    */
-  component: Component<any, any, any>;
+  component: Component<never, unknown, string>;
 
   /**
    * Additional props to pass to the modal component.
@@ -59,18 +60,17 @@ export class ModalConfig<P = unknown> {
   blurrable?: boolean;
 
   /**
-   * Keybindings to bind to the modal.
-   * Can be either a simple record of key to handler or an array of KeyBinding objects
-   * for more complex key combinations.
+   * Keybindings to bind to the modal. Can be either a simple record of key to
+   * handler or an array of KeyBinding objects for more complex key
+   * combinations.
    */
   keybindings?: KeyBinding<P>[];
 
   /**
    * Constructor for the ModalConfig class.
    *
-   * @param obj - Can be a ModalConfig object, or a component directly.
-   *
    * @example
+   *
    * ```ts
    * const intance = manager.open<CustomBasicProps>(
    *   {
@@ -94,6 +94,8 @@ export class ModalConfig<P = unknown> {
    *   }
    * );
    * ```
+   *
+   * @param obj - Can be a ModalConfig object, or a component directly.
    */
   constructor(obj: Omit<ModalConfig<P>, "id"> & { id?: string }) {
     Object.assign(this, obj);

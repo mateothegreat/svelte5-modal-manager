@@ -95,7 +95,7 @@
    * so widen the constructor only. Spread `instance.props` in the template so
    * `$state` payloads stay live instead of being copied into a derived snapshot.
    */
-  const Body = instance.config.component as Component<Record<string, unknown>>;
+  const Body = instance.config.component as unknown as Component<Record<string, unknown>>;
 </script>
 
 {#if backdropConfig}
@@ -116,15 +116,13 @@
         justify-content: center;
         align-items: center;
       "
-    class={backdropConfig.class}
-    class:modal-backdrop={true}
+    class={["modal-backdrop", backdropConfig.class]}
     {...backdropConfig.attributes}>
     <div
       onmousedown={(e) => e.stopPropagation()}
       aria-modal="true"
       role="dialog"
-      class={instance.config.dialog?.class}
-      class:modal-content={true}
+      class={["modal-content", instance.config.dialog?.class]}
       {...instance.config.dialog?.attributes}>
       <Body {...instance.props ?? {}} {instance} />
     </div>
@@ -134,8 +132,7 @@
     id={instance.config.id}
     aria-modal="true"
     role="dialog"
-    class={instance.config.dialog?.class}
-    class:modal-content={true}
+    class={["modal-content", instance.config.dialog?.class]}
     {...instance.config.dialog?.attributes}
     style="
         position: fixed;

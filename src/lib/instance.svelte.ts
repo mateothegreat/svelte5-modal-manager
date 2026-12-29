@@ -12,7 +12,7 @@ export class ModalInstance<P = unknown> {
   element?: HTMLElement;
 
   // The overlay that the modal was mounted to.
-  overlay?: any;
+  overlay?: Record<string, unknown>;
 
   // The index of the modal so we can determine the order of the modals later.
   index = $state(-1);

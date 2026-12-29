@@ -36,9 +36,9 @@ export default defineConfig(
     }
   },
   {
-    rules: {
-      // Override or add rule settings here, such as:
-      // 'svelte/rule-name': 'error'
-    }
+    // rules: {
+    //   // `modal-backdrop` / `modal-content` are semantic hooks the library emits for consumers to style; they are not Tailwind utilities.
+    //   "better-tailwindcss/no-unknown-classes": ["error", { ignore: ["modal-backdrop", "modal-content"] }]
+    // }
   }
 );
