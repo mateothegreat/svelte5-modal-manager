@@ -72,7 +72,9 @@ jobs:
       - name: install
         run: |
           npm install -g pnpm
+          pnpm approve-builds
           pnpm install
+        
       - name: release
         run: npm run release
       - name: create github release
